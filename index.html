@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d0e"><title>THE LONG FREQUENCY — Survival Horror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game"><canvas id="world"></canvas>
+<div class="grain"></div><div class="vignette"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">◉</span><span>FIELD<span class="muted">NOTES</span></span></a><div class="chapter"><span class="live-dot"></span> INCIDENT 07 / REDWOOD COUNTY</div><button class="icon-btn" id="menuBtn" aria-label="Open menu">Ⅱ</button></header>
+<section class="hud" id="hud" hidden>
+  <div class="location-card"><span class="eyebrow">CURRENT REGION</span><div id="regionName">REDWOOD CAMP</div><span class="coords" id="coords">N 44° 08.21′ &nbsp; W 121° 32.04′</span></div>
+  <div class="objective-card"><span class="eyebrow">FIELD OBJECTIVE <span class="objective-count" id="objectiveCount">01 / 05</span></span><div id="objectiveText">Find the missing ranger's radio</div><div class="objective-line"><i></i></div></div>
+  <div class="status-card"><span class="eyebrow">CONDITION</span><div class="condition-row"><span class="condition-icon">♥</span><div class="meter"><i id="healthFill" style="width:100%"></i></div><b id="healthNum">100</b></div><div class="condition-row"><span class="condition-icon stamina-icon">ϟ</span><div class="meter stamina"><i id="staminaFill" style="width:100%"></i></div><b id="staminaNum">100</b></div></div>
+  <div class="threat" id="threat"><span class="threat-icon">⌁</span><div><span class="eyebrow">SIGNAL ACTIVITY</span><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="threat-label">LOW</span></div>
+  <div class="crosshair" id="crosshair"><i></i><i></i></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="bottom-left"><div class="tool-icon" id="toolIcon">◉</div><div><span class="eyebrow">EQUIPPED</span><div id="equipment">FIELD RADIO</div></div><span class="tool-key">F</span></div>
+  <div class="bottom-center"><span class="keycap">W A S D</span> MOVE <span class="divider">/</span><span class="keycap">SHIFT</span> RUN <span class="divider">/</span><span class="keycap">C</span> CROUCH</div>
+  <div class="bottom-right"><button class="mini-toggle" id="mapToggle">MAP <span>M</span></button><canvas id="minimap" width="176" height="176"></canvas></div>
+  <div class="toast" id="toast"></div>
+  <div class="radar-flash" id="radarFlash"></div>
+</section>
+<div class="map-screen" id="mapScreen" hidden><div class="map-head"><span class="eyebrow">REDWOOD COUNTY · 1:250,000</span><button class="close-map" id="closeMap">×</button></div><div class="map-body"><canvas id="worldMap" width="1000" height="680"></canvas><aside class="map-legend"><span class="eyebrow">KNOWN LOCATIONS</span><div><i class="legend-dot you"></i> YOUR POSITION</div><div><i class="legend-dot"></i> REDWOOD CAMP</div><div><i class="legend-dot"></i> ASHFORD CITY</div><div><i class="legend-dot"></i> PINETOWN</div><div><i class="legend-dot"></i> SMALL TOWN</div><div><i class="legend-dot"></i> THE VILLAGE</div><p>One county. No safe roads.<br>Signal loss is permanent.</p></aside></div><footer>CLICK AND DRAG TO LOOK AROUND <span>·</span> M TO RETURN TO FIELD</footer></div>
+<div class="pause-screen" id="pauseScreen" hidden><div class="pause-panel"><div class="eyebrow">FIELD PAUSED</div><h2>Catch your breath.</h2><p>The woods are still listening.</p><button class="primary-btn" id="resumeBtn">RETURN TO FIELD <span>↗</span></button><div class="pause-actions"><button id="cameraBtn">CAMERA <span id="cameraMode">FIRST PERSON</span></button><button id="soundBtn">AUDIO <span>ON</span></button></div><div class="save-note"><span class="save-dot"></span> PROGRESS SAVES AUTOMATICALLY</div></div></div>
+<div class="start-screen" id="startScreen"><div class="start-backdrop"></div><div class="start-top"><span class="brand"><span class="brand-mark">◉</span><span>FIELD<span class="muted">NOTES</span></span></span><span class="classification">RESTRICTED INCIDENT REPORT <i>NO. 07-114</i></span></div><div class="start-content"><div class="eyebrow intro-eyebrow"><span class="live-dot"></span> REDWOOD COUNTY · OCTOBER 1998</div><h1>THE LONG<br><span>FREQUENCY</span></h1><p class="intro-copy">Five towns went quiet. One signal keeps coming back.<br>Find the source. Don't let it find you.</p><div class="start-actions"><button class="primary-btn" id="startBtn">ENTER THE COUNTY <span>↗</span></button><span class="autosave-note">◉ &nbsp; YOUR FIELD NOTES SAVE AUTOMATICALLY</span></div><div class="location-strip"><span><i>01</i> REDWOOD CAMP</span><span><i>02</i> ASHFORD CITY</span><span><i>03</i> PINETOWN</span><span><i>04</i> SMALL TOWN</span><span><i>05</i> THE VILLAGE</span></div></div><div class="start-footer"><span>AN OPEN-WORLD SURVIVAL HORROR</span><span>HEADPHONES HIGHLY RECOMMENDED &nbsp; ◖♪◗</span></div></div>
+<div class="mobile-controls" id="mobileControls" hidden><div class="move-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div class="look-pad"><button id="mobileRun">RUN</button><button id="mobileInteract">USE</button></div></div>
+<div class="death-screen" id="deathScreen" hidden><span class="eyebrow">SIGNAL LOST</span><h2>It heard you.</h2><p>Somewhere, the broadcast starts again.</p><button class="primary-btn" id="retryBtn">TRY AGAIN <span>↗</span></button></div>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>
